@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>凡双科技 · 价值型销售策略与技巧</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e0e9f2 0%, #cddae8 100%);
+            font-family: system-ui, -apple-system, 'Segoe UI', 'SF Pro Text', 'Helvetica Neue', sans-serif;
+            padding: 16px 12px 80px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        /* ========== 头部卡片（紧凑版）========== */
+        .header-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 6px 14px rgba(0, 20, 40, 0.06);
+            border: 1px solid rgba(0,0,0,0.02);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .brand-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0a2a44;
+            letter-spacing: -0.2px;
+        }
+        .progress-stats {
+            display: flex;
+            gap: 12px;
+        }
+        .stat {
+            background: #f0f4fa;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #1e3b5a;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* ========== 标签导航（紧凑一行）========== */
+        .tab-nav {
+            display: flex;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 4px;
+            margin: 10px 0 15px;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+        .tab-item {
+            flex: 1;
+            padding: 8px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #4a6079;
+            border-radius: 50px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .tab-item .tab-icon {
+            font-size: 18px;
+        }
+        .tab-item.active {
+            background: #0a2a44;
+            color: white;
+            box-shadow: 0 2px 6px rgba(10,42,68,0.2);
+        }
+
+        /* ========== 内容卡片 ========== */
+        .content-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 20px 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px -10px rgba(10,42,68,0.15);
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+
+        /* 卡片项 */
+        .card-item {
+            background: white;
+            border-radius: 24px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px -4px rgba(0,0,0,0.05);
+        }
+        .card-header {
+            padding: 14px 16px;
+            cursor: pointer;
+            background: white;
+        }
+        .card-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+        .card-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #0a2a44;
+        }
+        .card-tag {
+            background: #eef4fa;
+            color: #2b6c94;
+            padding: 3px 10px;
+            border-radius: 30px;
+            font-size: 0.65rem;
+            font-weight: 500;
+        }
+        .card-question {
+            font-size: 0.8rem;
+            color: #5a6f88;
+            padding-right: 20px;
+            margin-top: 4px;
+        }
+        .card-status-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+            justify-content: flex-end;
+        }
+        .status-icon {
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 2px;
+        }
+        .card-detail {
+            padding: 0 16px 16px 16px;
+            border-top: 1px solid #ecf0f5;
+            display: none;
+            background: white;
+        }
+        .card-detail.open {
+            display: block;
+        }
+        .detail-section {
+            margin-bottom: 14px;
+        }
+        .detail-label {
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: #5a6f88;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .detail-content {
+            font-size: 0.8rem;
+            line-height: 1.45;
+            color: #1e3b5a;
+            white-space: pre-wrap;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-sm {
+            background: #f0f4fa;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: #1e3b5a;
+        }
+        .btn-primary {
+            background: #0a2a44;
+            color: white;
+        }
+
+        /* 搜索筛选 */
+        .search-bar {
+            margin-bottom: 14px;
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 40px;
+            background: rgba(255,255,255,0.9);
+            font-size: 0.85rem;
+            outline: none;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            margin-bottom: 14px;
+            padding-bottom: 4px;
+        }
+        .filter-chip {
+            background: rgba(255,255,255,0.8);
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .filter-chip.active {
+            background: #0a2a44;
+            color: white;
+        }
+        .status-filter {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .status-chip {
+            background: #f0f4fa;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+        .status-chip.active {
+            background: #0a2a44;
+            color: white;
+        }
+
+        h3 {
+            font-size: 1rem;
+            margin: 12px 0 12px 0;
+            color: #0a2a44;
+            font-weight: 600;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #5a6f88;
+            font-size: 0.85rem;
+        }
+
+        .random-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            justify-content: center;
+        }
+
+        /* 智能体页面 */
+        .agent-container {
+            background: rgba(255,255,255,0.9);
+            border-radius: 28px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .agent-input-group {
+            margin-bottom: 16px;
+        }
+        .agent-label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: block;
+            color: #0a2a44;
+            font-size: 0.85rem;
+        }
+        .agent-input, .agent-textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #d0ddee;
+            border-radius: 24px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            outline: none;
+            background: white;
+        }
+        .agent-textarea {
+            min-height: 70px;
+        }
+        .agent-generate-btn {
+            background: #0a2a44;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .agent-result {
+            margin-top: 20px;
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 16px;
+            border-left: 3px solid #2b6c94;
+        }
+        .agent-result-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #0a2a44;
+            font-size: 0.9rem;
+        }
+        .agent-result-section {
+            margin-bottom: 12px;
+        }
+        .agent-result-label {
+            font-weight: 600;
+            color: #5a6f88;
+            margin-bottom: 4px;
+            font-size: 0.75rem;
+        }
+        .agent-result-content {
+            font-size: 0.8rem;
+            line-height: 1.45;
+            color: #1e3b5a;
+        }
+        .demo-note {
+            text-align: center;
+            font-size: 0.65rem;
+            color: #94a3b8;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app"></div>
+
+<script>
+    // ======================= 完整卡片数据（33张，与之前相同）=======================
+    const CARDS_DATA = [
+        { id: "YY001", title: "YY-001 第三方引荐破冰", tag: "客户邀约", 
+          content: `🎯 适用场景\n首次见面，有共同认识的人/事\n\n🧠 核心逻辑\n通过共同认识的人/事建立信任，快速拉近距离\n\n💬 标准话术\n"王总，我是李经理介绍来的，他说您最近在关注XX问题..."\n\n🔄 变体话术\n① "张总，我和您公司的李经理合作过，他建议我来找您..."\n② "刘总，咱们都参加了上周的行业峰会..."\n\n✅ 使用要点\n① 提及具体人名增加可信度\n② 说明关联性（为什么介绍）\n③ 自然过渡到正题，别寒暄太长\n\n❌ 常见错误\n只说"认识XX"但不提关联；寒暄太长不进入正题` },
+        { id: "YY002", title: "YY-002 PPP开场之Purpose", tag: "客户邀约",
+          content: `🎯 适用场景\n拜访开场，说明来意\n\n🧠 核心逻辑\n针对不同角色设计不同话术，让客户知道为什么见面\n\n💬 标准话术（采购）\n"针对您关心的2026年题材扩容、产品升级，想跟您做一个交流..."\n（技术）"您对我们的产品选型、解决方案的适配有什么看法？"\n（董事长）"想了解您对长期战略合作、持续发展的重点考虑"\n\n✅ 使用要点\n见不同人说不同话；表明是来交流不是推销\n\n❌ 常见错误\n对所有人用同一套开场白；一上来就讲产品` },
+        { id: "YY003", title: "YY-003 '搞事情'见决策人", tag: "客户邀约",
+          content: `🎯 适用场景\n见不到决策人，需通过中间人引荐\n\n🧠 核心逻辑\n问中间人回答不了的问题，人天生逃避责任就会推给决策人\n\n💬 标准话术\n先问能回答的（培训重点）→再问回答不了的（具体业务例子）→"那我们能不能和业务部门的领导做个调研？"\n\n✅ 使用要点\n先易后难，顺势提出见决策人\n\n❌ 常见错误\n一上来就问很难的问题；问的问题中间人都能回答` },
+        { id: "YY004", title: "YY-004 邀约信函两模板", tag: "客户邀约",
+          content: `🎯 适用场景\n潜在客户邀约，建立初步联系\n\n🧠 核心逻辑\n邀约只有一个目的：见面。提供情绪+业务价值\n\n💬 模板A（需求不明确）\n个人介绍+拉关系+客户可能面临的问题（选择题）+公司价值+邀约\n\n💬 模板B（有项目）\n个人介绍+拉关系+同行业案例+针对项目价值+邀约\n\n✅ 使用要点\n不要电话直接约，先加微信发信函；高开要求见面，落点在加微信传递价值` },
+        { id: "YY005", title: "YY-005 破冰握手技巧", tag: "客户邀约",
+          content: `🎯 适用场景\n初次见面，建立第一印象\n\n🧠 核心逻辑\n通过肢体语言主动破冰，打破甲乙方的身份隔阂\n\n💬 标准动作\n敲门→进门→热情喊名字→主动伸手走向客户→客户起身握手→"您太客气了，您坐"→引导客户先坐→再问"方便我坐吗？"\n\n✅ 使用要点\n主动伸手，不要等客户；通过让座平衡身份；见女领导可改用递名片` },
+        { id: "YY006", title: "YY-006 暖场话题设计", tag: "客户邀约",
+          content: `🎯 适用场景\n开场后正式话题前，缓解人际压力\n\n🧠 核心逻辑\n处理业务前先处理关系，通过公开信息肯定客户能力\n\n💬 标准话术\n"苏总，来之前听张总说，您是集团项目采购专家，整个采购体系都是您一手打造的，特别开心能跟您交流。"\n\n✅ 使用要点\n从公开信息找话题，通过第三方夸客户，夸具体能力` },
+        { id: "XQ001", title: "XQ-001 期望-需求-动机解构", tag: "需求探寻",
+          content: `🎯 适用场景\n分析客户说话内容，判断客户把自己当什么\n\n🧠 核心逻辑\n期望（要的药）→需求（得的病）→动机（病的影响）。听懂三层才能精准回应\n\n💬 标准话术（深挖）\n"您刚才提到XX，能详细介绍一下具体是哪个环节的问题吗？"\n"这个问题对您的业务/团队/个人有什么影响？"\n\n✅ 使用要点\n客户说期望时问"为什么"；说需求时问"影响"` },
+        { id: "XQ002", title: "XQ-002 开放式带主题提问", tag: "需求探寻",
+          content: `🎯 适用场景\n开始需求探寻，引导客户开口\n\n🧠 核心逻辑\n问题不能太宽泛也不能太封闭，要"有主题的开放"\n\n💬 标准话术\n"可否就您正在考虑的互联网平台建设，我们多聊一聊？"\n\n✅ 使用要点\n先说明主题，用开放式问法（怎么、什么、如何）` },
+        { id: "XQ003", title: "XQ-003 细化模糊要求", tag: "需求探寻",
+          content: `🎯 适用场景\n客户说模糊要求如"服务好一点"\n\n🧠 核心逻辑\n细化成可衡量的标准\n\n💬 标准话术\n"领导，您说的这两点我们确实很关注。不过我们想了解一下，您重点关注的是服务的哪些方面？"\n\n✅ 使用要点\n先确认理解，再问具体，给选项引导` },
+        { id: "XQ004", title: "XQ-004 药店vs医院角色判断", tag: "需求探寻",
+          content: `🎯 适用场景\n判断客户把你当什么（供应商/专家/朋友）\n\n🧠 核心逻辑\n药店买药（供应商）：只问规格价格；医院看病（专家）：说症状听建议；朋友聊天（伙伴）：说顾虑压力\n\n✅ 使用要点\n快速判断客户模式，不要停留在药店模式` },
+        { id: "XQ005", title: "XQ-005 现状-目标-障碍提问法", tag: "需求探寻",
+          content: `🎯 适用场景\n系统性了解客户需求\n\n🧠 核心逻辑\n先问现状，再问目标，最后问障碍\n\n💬 标准话术\n现状："目前项目适配情况如何？"\n目标："希望通过无人化替代实现什么成本节约目标？"\n障碍："实现目标过程中挑战来自哪些方面？"\n\n✅ 使用要点\n按顺序，问完复述确认` },
+        { id: "XQ006", title: "XQ-006 索取信息时的给予技巧", tag: "需求探寻",
+          content: `🎯 适用场景\n问敏感信息（预算、竞品、决策流程）\n\n🧠 核心逻辑\n告诉客户"如果你告诉我，我能给你什么价值"\n\n💬 标准话术\n"领导，咱们目前对产品的接触情况怎么样？我们在这个行业比较长，如果知道您的选型，可以给你一个建议。"\n\n✅ 使用要点\n先问信息→再说明为什么需要→最后承诺给你什么价值` },
+        { id: "XQ007", title: "XQ-007 倾听三层次", tag: "需求探寻",
+          content: `🎯 适用场景\n提升倾听质量\n\n🧠 核心逻辑\n听见（复述）→听完（不打断）→听懂（理解背后意思）\n\n✅ 使用要点\n做笔记、语速放缓、提问后留白` },
+        { id: "XQ008", title: "XQ-008 控场三步曲", tag: "需求探寻",
+          content: `🎯 适用场景\n客户提问或质疑时，夺回主动权\n\n🧠 核心逻辑\n①吃定心丸②缓冲③提问回去\n\n💬 标准话术\n"价格上我们肯定有优势，不会成为障碍。不过每个企业需求不同，所以想先了解一下您这边的重点诉求？"\n\n✅ 使用要点\n不要直接回答，用提问结束` },
+        { id: "JZ001", title: "JZ-001 先听懂再呈现", tag: "价值呈现",
+          content: `🎯 适用场景\n避免过早进入方案介绍\n\n🧠 核心逻辑\n没听懂需求就呈现价值是索取不是给予\n\n💬 正确做法\n①先确认听懂（复述）②再针对性给方案③用客户语言\n\n✅ 使用要点\n"刚才您说生产部门需要做好库存，我们想了解一下目前具体遇到了什么问题？能不能到现场调研？"` },
+        { id: "JZ002", title: "JZ-002 价值呈现四步法", tag: "价值呈现",
+          content: `🎯 适用场景\n结构化呈现方案价值\n\n🧠 核心逻辑\n①价值主张②价值假设③价值陈述④价值证明\n\n✅ 使用要点\n顺序不能乱，用客户语言` },
+        { id: "JZ003", title: "JZ-003 引导与创造期望（先破后立）", tag: "价值呈现",
+          content: `🎯 适用场景\n客户期望与方案不一致\n\n🧠 核心逻辑\n①认同期望②谈风险③客户问"怎么办"④创造新期望\n\n✅ 使用要点\n用风险破，用问题立` },
+        { id: "YW001", title: "YW-001 获取行动承诺", tag: "业务推进",
+          content: `🎯 适用场景\n拜访结束前，推动下一步\n\n🧠 核心逻辑\n每次拜访要有结果\n\n💬 标准话术\n"基于今天的交流，我们下一步可以做什么？我建议XX，您看可以吗？"\n\n✅ 使用要点\n具体（谁、做什么、什么时候），获得客户同意` },
+        { id: "YW002", title: "YW-002 分层推进法", tag: "业务推进",
+          content: `🎯 适用场景\n大项目多轮拜访\n\n🧠 核心逻辑\n第一轮见助理→第二轮见负责人→第三轮见决策委员会\n\n✅ 使用要点\n每轮有明确目标，为下一轮铺路` },
+        { id: "YW003", title: "YW-003 行动承诺vs销售任务", tag: "业务推进",
+          content: `🎯 适用场景\n判断客户是否真正推进\n\n🧠 核心逻辑\n销售任务（销售自己干）vs行动承诺（客户愿意配合）\n\n💬 标准话术\n"丁经理，既然您认可方案，如果赵主任不点头我们也难推进，您方便引荐一下吗？"\n\n✅ 使用要点\n客户付出成本才是真承诺` },
+        { id: "TY001", title: "TY-001 倾听三层次", tag: "通用技巧",
+          content: `🎯 适用场景\n评估自己的倾听质量\n\n🧠 核心逻辑\n听见→听完→听懂\n\n✅ 使用要点\n做笔记、复述确认、站在客户角度` },
+        { id: "TY002", title: "TY-002 Say OK而不是Say No", tag: "通用技巧",
+          content: `🎯 适用场景\n客户要求你做不到时\n\n🧠 核心逻辑\n①先肯定②再问为什么③找双赢方案\n\n✅ 使用要点\n不要直接拒绝，也不要盲目答应` },
+        { id: "TY003", title: "TY-003 扩大影响（种草/造焦虑）", tag: "通用技巧",
+          content: `🎯 适用场景\n客户发现问题但还没决定解决\n\n🧠 核心逻辑\n目标导向讲成功案例（种草），问题导向讲失败案例（造焦虑）\n\n💬 标准话术\n"我们之前有个客户类似规模，每年要多支出XX万..."\n\n✅ 使用要点\n要有具体数据和场景` },
+        { id: "TY004", title: "TY-004 共创客户期望", tag: "通用技巧",
+          content: `🎯 适用场景\n客户期望和我们的方案不匹配\n\n🧠 核心逻辑\n把我们的优势植入客户期望，让客户觉得是自己的方案\n\n✅ 使用要点\n①认同客户方向②用案例暗示更好做法③问"您看这样行不行？"` },
+        { id: "TY005", title: "TY-005 客户采购阶段判断", tag: "通用技巧",
+          content: `🎯 适用场景\n判断客户处于哪个采购阶段\n\n🧠 核心逻辑\n阶段1满足现状→带客户感受变化；阶段2发现问题→扩大影响；阶段3形成目标→引导期望；阶段4明确要求→证明匹配\n\n✅ 使用要点\n先判断阶段再行动` },
+        { id: "TY006", title: "TY-006 送礼技巧", tag: "通用技巧",
+          content: `🎯 适用场景\n初次见面，建立关系\n\n🧠 核心逻辑\n时机：暖场后、正题前；动作：放在桌上，不要亲手塞\n\n💬 标准话术\n"苏总，上次去福建出差，张总说您爱喝红茶，我们专门刨了一批金骏眉，您回头尝一尝。"\n\n✅ 使用要点\n礼物要有故事，初次不要贵重` },
+        { id: "TY007", title: "TY-007 营销vs销售思维", tag: "通用技巧",
+          content: `🎯 适用场景\n团队营销体系建设\n\n🧠 核心逻辑\n销售思维（点对点，针对具体项目）vs营销思维（点对面，针对市场）\n\n✅ 使用要点\n潜在客户用市场手段，意向客户用销售手段` },
+        { id: "AL001", title: "案例：3D打印设备销售", tag: "实战案例",
+          content: `🎯 适用场景\n客户期望与方案不一致\n\n🧠 核心逻辑\n期望不等于方案时，深挖需求，用替代方案满足真实需求\n\n💬 解决思路\n客户要求中文界面（期望）→真实需求是操作简单→用培训+对照表+承诺免费升级替代\n\n✅ 启示\n期望可改变，关键是满足需求和动机` },
+        { id: "AL002", title: "案例：科沃斯商用机器人", tag: "实战案例",
+          content: `🎯 适用场景\n完整提问流程示范\n\n🧠 核心逻辑\n认同总结→控场定向→问现状→问目标→问障碍→扩大影响→了解已做措施→共创期望\n\n✅ 启示\n不要一上来就给方案，先完整了解现状-目标-障碍` },
+        { id: "AL003", title: "案例：健身房销售完整流程", tag: "实战案例",
+          content: `🎯 适用场景\n完整销售流程示范\n\n🧠 核心逻辑\n破冰→暖场→了解需求→深入探寻→价值呈现→扩大影响→要承诺→逼单→交叉销售\n\n✅ 启示\n销售流程完整闭环：破冰→探寻→呈现→影响→承诺→逼单` }
+    ];
+
+    // ======================= 本地存储 =======================
+    const STORAGE_KEY = "fanshuang_sales_data_v2";
+    let userData = { mastered: [], focus: [] };
+    let allCards = CARDS_DATA;
+
+    function loadUserData() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) userData = JSON.parse(raw);
+        else userData = { mastered: [], focus: [] };
+        if (!userData.mastered) userData.mastered = [];
+        if (!userData.focus) userData.focus = [];
+    }
+    function saveUserData() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
+    }
+
+    function toggleMastered(cardId) {
+        const idx = userData.mastered.indexOf(cardId);
+        if (idx === -1) {
+            userData.mastered.push(cardId);
+            const fIdx = userData.focus.indexOf(cardId);
+            if (fIdx !== -1) userData.focus.splice(fIdx, 1);
+        } else {
+            userData.mastered.splice(idx, 1);
+        }
+        saveUserData();
+        renderApp();
+    }
+    function toggleFocus(cardId) {
+        const idx = userData.focus.indexOf(cardId);
+        if (idx === -1) {
+            userData.focus.push(cardId);
+            const mIdx = userData.mastered.indexOf(cardId);
+            if (mIdx !== -1) userData.mastered.splice(mIdx, 1);
+        } else {
+            userData.focus.splice(idx, 1);
+        }
+        saveUserData();
+        renderApp();
+    }
+
+    function getRandomCard() {
+        const notMastered = allCards.filter(c => !userData.mastered.includes(c.id));
+        if (notMastered.length > 0) {
+            return notMastered[Math.floor(Math.random() * notMastered.length)];
+        }
+        return allCards[Math.floor(Math.random() * allCards.length)];
+    }
+
+    function extractQuestionFromCard(card) {
+        const content = card.content;
+        const sceneMatch = content.match(/🎯 适用场景\n([^\n]+)/);
+        if (sceneMatch && sceneMatch[1]) {
+            let scene = sceneMatch[1].trim();
+            if (!scene.endsWith('？') && !scene.endsWith('?')) {
+                return scene + "，怎么办？";
+            }
+            return scene;
+        }
+        return card.title.replace(/^[A-Z]+-\d+\s/, '') + "，如何处理？";
+    }
+
+    function formatCardDetail(content) {
+        let cleaned = content.replace(/🎯 适用场景\n[^\n]+\n?/g, '');
+        return cleaned.replace(/\n/g, '<br>');
+    }
+
+    // 页面状态
+    let currentTab = 'home';
+    let searchKeyword = '';
+    let selectedTag = '全部';
+    let statusFilter = 'all';
+    let expandedCardId = null;
+
+    let agentScenario = '';
+    let agentQuestion = '';
+    let agentResult = null;
+
+    function getUniqueTags() {
+        const tags = allCards.map(c => c.tag);
+        return ['全部', ...new Set(tags)];
+    }
+
+    function getFilteredCards() {
+        let filtered = allCards;
+        if (searchKeyword) {
+            filtered = filtered.filter(c => c.title.includes(searchKeyword) || c.content.includes(searchKeyword));
+        }
+        if (selectedTag !== '全部') {
+            filtered = filtered.filter(c => c.tag === selectedTag);
+        }
+        if (statusFilter === 'not_mastered') {
+            filtered = filtered.filter(c => !userData.mastered.includes(c.id));
+        } else if (statusFilter === 'mastered') {
+            filtered = filtered.filter(c => userData.mastered.includes(c.id));
+        } else if (statusFilter === 'focus') {
+            filtered = filtered.filter(c => userData.focus.includes(c.id));
+        }
+        return filtered;
+    }
+
+    function generateAgentResponse(scene, problem) {
+        const combined = (scene + ' ' + problem).toLowerCase();
+        let coreLogic = '', script = '', tips = '', mistakes = '';
+
+        if (combined.includes('价格') || combined.includes('贵') || combined.includes('太贵')) {
+            coreLogic = '客户说“太贵”往往不是真的没有预算，而是没有感知到价值。核心逻辑：先认同，再转移焦点到价值，最后缩小承诺。';
+            script = `"王总，我完全理解您对价格的关注。其实我们的老客户刚开始也有同样感觉，但合作后发现……我们可以先从小单开始，您看怎样？"`;
+            tips = '① 不要直接降价；② 用“我们理解”开场；③ 引出价值点（如故障率、服务响应）。';
+            mistakes = '❌ 马上说“可以打折”；❌ 和客户争论贵不贵；❌ 只说产品好却不解释为什么值这个价。';
+        } 
+        else if (combined.includes('考虑') || combined.includes('考虑一下')) {
+            coreLogic = '客户说“考虑一下”通常是有隐藏顾虑。核心逻辑：先同意，再温和追问具体顾虑点。';
+            script = `"张经理，当然可以。不过我想请问一下，您主要是对产品功能还有顾虑，还是价格方面？这样我可以针对性地给您准备资料。"`;
+            tips = '① 不要逼迫客户立刻决定；② 用选择题引导客户说出真实顾虑；③ 表达愿意提供更多帮助。';
+            mistakes = '❌ 说“那您慢慢考虑吧”然后放弃；❌ 催客户“现在决定有优惠”；❌ 不问原因就发一堆资料。';
+        }
+        else if (combined.includes('竞品') || combined.includes('别家') || combined.includes('对手')) {
+            coreLogic = '客户提竞品时，不要贬低对手，而是拉回自身优势。核心逻辑：承认差异，聚焦客户最关心的价值点。';
+            script = `"李总，单纯看价格确实有差距。但我们的设备故障率低30%，每年省下的维修费就抵消差价了。这是某客户的对比报告……"`;
+            tips = '① 准备第三方数据；② 强调长期持有成本；③ 主动提供试用或对比测试。';
+            mistakes = '❌ 说对方产品不好；❌ 只说“我们更好”没证据；❌ 陷入价格战。';
+        }
+        else {
+            coreLogic = '根据您描述的场景，建议先理解客户的真实需求，再给出针对性回应。核心逻辑：先提问诊断，再提供价值。';
+            script = `"感谢您的反馈，我理解您关注的是${problem || '这个问题'}。我们之前有类似客户，他们最终发现……我们可以一起探讨下您这边最关心的三个点吗？"`;
+            tips = '① 多提问少陈述；② 用案例佐证；③ 约定下一步动作。';
+            mistakes = '❌ 直接给标准答案；❌ 忽略客户的情绪；❌ 没有确认理解是否正确。';
+        }
+        return { coreLogic, script, tips, mistakes };
+    }
+
+    function renderApp() {
+        const app = document.getElementById('app');
+        if (!app) return;
+        
+        const masteredCount = userData.mastered.length;
+        const focusCount = userData.focus.length;
+        const total = allCards.length;
+
+        let html = `
+            <div class="header-card">
+                <div class="brand-title">凡双科技 - 价值型销售策略与技巧</div>
+                <div class="progress-stats">
+                    <div class="stat">✅ 掌握 ${masteredCount}/${total}</div>
+                    <div class="stat">⭐ 重点 ${focusCount}</div>
+                </div>
+            </div>
+            <div class="tab-nav">
+                <div class="tab-item ${currentTab === 'home' ? 'active' : ''}" data-tab="home">
+                    <span class="tab-icon">🏠</span><span>首页</span>
+                </div>
+                <div class="tab-item ${currentTab === 'catalog' ? 'active' : ''}" data-tab="catalog">
+                    <span class="tab-icon">📚</span><span>全部</span>
+                </div>
+                <div class="tab-item ${currentTab === 'focus' ? 'active' : ''}" data-tab="focus">
+                    <span class="tab-icon">🎯</span><span>重点</span>
+                </div>
+                <div class="tab-item ${currentTab === 'agent' ? 'active' : ''}" data-tab="agent">
+                    <span class="tab-icon">🤖</span><span>智能体</span>
+                </div>
+            </div>
+        `;
+
+        // 首页
+        if (currentTab === 'home') {
+            const randomCard = getRandomCard();
+            const isMastered = userData.mastered.includes(randomCard.id);
+            const isFocus = userData.focus.includes(randomCard.id);
+            const question = extractQuestionFromCard(randomCard);
+            html += `
+                <div class="content-card">
+                    <div class="card-item">
+                        <div class="card-header" style="cursor:default;">
+                            <div class="card-title-row">
+                                <span class="card-title">${escapeHtml(randomCard.title)}</span>
+                                <span class="card-tag">${escapeHtml(randomCard.tag)}</span>
+                            </div>
+                            <div class="card-question">💬 ${escapeHtml(question)}</div>
+                            <div class="card-status-icons">
+                                <button class="status-icon" data-action="mastered" data-id="${randomCard.id}">${isMastered ? '✅' : '📘'}</button>
+                                <button class="status-icon" data-action="focus" data-id="${randomCard.id}">${isFocus ? '⭐' : '✨'}</button>
+                            </div>
+                        </div>
+                        <div class="card-detail open">
+                            <div class="detail-content">${formatCardDetail(randomCard.content)}</div>
+                            <div class="button-group">
+                                <button class="btn-sm" data-copy="${randomCard.id}">📋 复制话术</button>
+                                <button class="btn-sm ${isMastered ? 'btn-primary' : ''}" data-action="mastered" data-id="${randomCard.id}">${isMastered ? '✅ 已掌握' : '📘 标记掌握'}</button>
+                                <button class="btn-sm ${isFocus ? 'btn-primary' : ''}" data-action="focus" data-id="${randomCard.id}">${isFocus ? '⭐ 重点中' : '✨ 加入重点'}</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="random-actions">
+                        <button class="btn-sm btn-primary" id="nextRandomBtn">🎲 下一张</button>
+                    </div>
+                </div>
+            `;
+        }
+        // 全部卡片
+        else if (currentTab === 'catalog') {
+            html += `<div class="content-card">`;
+            html += `<div class="search-bar">
+                        <input type="text" class="search-input" placeholder="🔍 搜索话术标题或内容..." id="searchInput" value="${escapeHtml(searchKeyword)}">
+                    </div>`;
+            const tags = getUniqueTags();
+            html += `<div class="filter-row">`;
+            tags.forEach(tag => {
+                html += `<div class="filter-chip ${selectedTag === tag ? 'active' : ''}" data-tag="${tag}">${tag}</div>`;
+            });
+            html += `</div>`;
+            html += `<div class="status-filter">
+                        <div class="status-chip ${statusFilter === 'all' ? 'active' : ''}" data-status="all">全部</div>
+                        <div class="status-chip ${statusFilter === 'not_mastered' ? 'active' : ''}" data-status="not_mastered">未掌握</div>
+                        <div class="status-chip ${statusFilter === 'mastered' ? 'active' : ''}" data-status="mastered">已掌握</div>
+                        <div class="status-chip ${statusFilter === 'focus' ? 'active' : ''}" data-status="focus">重点</div>
+                    </div>`;
+            const filtered = getFilteredCards();
+            html += `<h3>📖 全部卡片 · ${filtered.length}张</h3>`;
+            filtered.forEach(card => {
+                const isMastered = userData.mastered.includes(card.id);
+                const isFocus = userData.focus.includes(card.id);
+                const isExpanded = (expandedCardId === card.id);
+                const question = extractQuestionFromCard(card);
+                html += `
+                    <div class="card-item">
+                        <div class="card-header" data-id="${card.id}">
+                            <div class="card-title-row">
+                                <span class="card-title">${escapeHtml(card.title)}</span>
+                                <span class="card-tag">${escapeHtml(card.tag)}</span>
+                            </div>
+                            <div class="card-question">💬 ${escapeHtml(question)}</div>
+                            <div class="card-status-icons">
+                                <button class="status-icon" data-action="mastered" data-id="${card.id}">${isMastered ? '✅' : '📘'}</button>
+                                <button class="status-icon" data-action="focus" data-id="${card.id}">${isFocus ? '⭐' : '✨'}</button>
+                            </div>
+                        </div>
+                        <div class="card-detail ${isExpanded ? 'open' : ''}">
+                            <div class="detail-content">${formatCardDetail(card.content)}</div>
+                            <div class="button-group">
+                                <button class="btn-sm" data-copy="${card.id}">📋 复制话术</button>
+                                <button class="btn-sm ${isMastered ? 'btn-primary' : ''}" data-action="mastered" data-id="${card.id}">${isMastered ? '✅ 已掌握' : '📘 标记掌握'}</button>
+                                <button class="btn-sm ${isFocus ? 'btn-primary' : ''}" data-action="focus" data-id="${card.id}">${isFocus ? '⭐ 重点中' : '✨ 加入重点'}</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            if (filtered.length === 0) html += `<div class="empty-state">没有找到卡片</div>`;
+            html += `</div>`;
+        }
+        // 我的重点
+        else if (currentTab === 'focus') {
+            html += `<div class="content-card">`;
+            const focusCards = allCards.filter(c => userData.focus.includes(c.id));
+            html += `<h3>🎯 我的重点 · ${focusCards.length}张</h3>`;
+            if (focusCards.length === 0) {
+                html += `<div class="empty-state">暂无重点卡片，去目录里「加入重点」吧～</div>`;
+            } else {
+                focusCards.forEach(card => {
+                    const isExpanded = (expandedCardId === card.id);
+                    const question = extractQuestionFromCard(card);
+                    html += `
+                        <div class="card-item">
+                            <div class="card-header" data-id="${card.id}">
+                                <div class="card-title-row">
+                                    <span class="card-title">${escapeHtml(card.title)}</span>
+                                    <span class="card-tag">${escapeHtml(card.tag)}</span>
+                                </div>
+                                <div class="card-question">💬 ${escapeHtml(question)}</div>
+                                <div class="card-status-icons">
+                                    <button class="status-icon" data-action="mastered" data-id="${card.id}">✅</button>
+                                    <button class="status-icon" data-action="focus" data-id="${card.id}">❌</button>
+                                </div>
+                            </div>
+                            <div class="card-detail ${isExpanded ? 'open' : ''}">
+                                <div class="detail-content">${formatCardDetail(card.content)}</div>
+                                <div class="button-group">
+                                    <button class="btn-sm" data-copy="${card.id}">📋 复制话术</button>
+                                    <button class="btn-sm" data-action="mastered" data-id="${card.id}">✅ 标记掌握</button>
+                                    <button class="btn-sm" data-action="focus" data-id="${card.id}">❌ 移出重点</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            html += `</div>`;
+        }
+        // 智能体
+        else if (currentTab === 'agent') {
+            html += `
+                <div class="agent-container">
+                    <div class="agent-input-group">
+                        <label class="agent-label">📌 场景描述</label>
+                        <input type="text" class="agent-input" id="agentScenario" placeholder="例如：拜访制造业客户，对方是技术负责人" value="${escapeHtml(agentScenario)}">
+                    </div>
+                    <div class="agent-input-group">
+                        <label class="agent-label">💬 客户问题/我的困惑</label>
+                        <textarea class="agent-textarea" id="agentQuestion" placeholder="例如：客户说“你们的价格比同行高30%”">${escapeHtml(agentQuestion)}</textarea>
+                    </div>
+                    <button class="agent-generate-btn" id="agentGenerateBtn">✨ 生成智能话术方案</button>
+                    ${agentResult ? `
+                        <div class="agent-result">
+                            <div class="agent-result-title">🤖 智能体生成方案</div>
+                            <div class="agent-result-section">
+                                <div class="agent-result-label">🧠 核心逻辑</div>
+                                <div class="agent-result-content">${escapeHtml(agentResult.coreLogic)}</div>
+                            </div>
+                            <div class="agent-result-section">
+                                <div class="agent-result-label">💬 具体话术参考</div>
+                                <div class="agent-result-content">${escapeHtml(agentResult.script)}</div>
+                            </div>
+                            <div class="agent-result-section">
+                                <div class="agent-result-label">✅ 使用要点</div>
+                                <div class="agent-result-content">${escapeHtml(agentResult.tips)}</div>
+                            </div>
+                            <div class="agent-result-section">
+                                <div class="agent-result-label">❌ 常见错误</div>
+                                <div class="agent-result-content">${escapeHtml(agentResult.mistakes)}</div>
+                            </div>
+                        </div>
+                        <div class="demo-note">⚠️ 当前为演示版本，实际效果以后端对接为准</div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        app.innerHTML = html;
+        attachEvents();
+    }
+
+    function attachEvents() {
+        document.querySelectorAll('.tab-item').forEach(btn => {
+            btn.onclick = () => {
+                const tab = btn.getAttribute('data-tab');
+                if (tab) {
+                    currentTab = tab;
+                    expandedCardId = null;
+                    renderApp();
+                }
+            };
+        });
+
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.oninput = (e) => { searchKeyword = e.target.value; renderApp(); };
+        }
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+            chip.onclick = () => {
+                selectedTag = chip.getAttribute('data-tag');
+                renderApp();
+            };
+        });
+        document.querySelectorAll('.status-chip').forEach(chip => {
+            chip.onclick = () => {
+                statusFilter = chip.getAttribute('data-status');
+                renderApp();
+            };
+        });
+
+        const agentScenarioInput = document.getElementById('agentScenario');
+        const agentQuestionInput = document.getElementById('agentQuestion');
+        const agentGenerateBtn = document.getElementById('agentGenerateBtn');
+        if (agentGenerateBtn) {
+            agentGenerateBtn.onclick = () => {
+                const scene = agentScenarioInput ? agentScenarioInput.value : '';
+                const question = agentQuestionInput ? agentQuestionInput.value : '';
+                agentScenario = scene;
+                agentQuestion = question;
+                agentResult = generateAgentResponse(scene, question);
+                renderApp();
+            };
+        }
+
+        const appDiv = document.getElementById('app');
+        appDiv.onclick = (e) => {
+            const btn = e.target.closest('button');
+            if (btn) {
+                const action = btn.getAttribute('data-action');
+                const id = btn.getAttribute('data-id');
+                const copyId = btn.getAttribute('data-copy');
+                if (action === 'mastered' && id) toggleMastered(id);
+                if (action === 'focus' && id) toggleFocus(id);
+                if (copyId) {
+                    const card = allCards.find(c => c.id === copyId);
+                    if (card) {
+                        navigator.clipboard.writeText(card.content);
+                        alert('话术已复制');
+                    }
+                }
+                if (btn.id === 'nextRandomBtn') renderApp();
+            }
+            const header = e.target.closest('.card-header');
+            if (header && (currentTab === 'catalog' || currentTab === 'focus')) {
+                const cardItem = header.closest('.card-item');
+                const detail = cardItem.querySelector('.card-detail');
+                if (detail) {
+                    const cardId = header.getAttribute('data-id');
+                    if (detail.classList.contains('open')) {
+                        detail.classList.remove('open');
+                        if (cardId === expandedCardId) expandedCardId = null;
+                    } else {
+                        document.querySelectorAll('.card-detail.open').forEach(d => d.classList.remove('open'));
+                        detail.classList.add('open');
+                        expandedCardId = cardId;
+                    }
+                }
+            }
+        };
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    loadUserData();
+    renderApp();
+</script>
+</body>
+</html>
